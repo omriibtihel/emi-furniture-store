@@ -1,0 +1,31 @@
+/* 🎨 Palette de couleurs */
+:root {
+    --primary: #89A8B2;
+    --secondary: #B3C8CF;
+    --background: #E5E1DA;
+    --highlight: #F1F0E8;
+    --text-color: #333;
+  }
+  
+  /* ✅ Section Carte */
+  .map-section {
+    padding: 50px 20px;
+    text-align: center;
+    background: var(--background);
+  }
+  
+  /* ✅ Titre de la section */
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 20px;
+  }
+  
+  /* ✅ Responsive Design */
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2rem;
+    }
+  }
+  

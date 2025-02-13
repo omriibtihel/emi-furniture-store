@@ -1,0 +1,118 @@
+/* 🎨 Palette de couleurs */
+:root {
+    --primary: #89A8B2;
+    --secondary: #B3C8CF;
+    --background: #E5E1DA;
+    --highlight: #F1F0E8;
+    --text-color: #333;
+  }
+  
+  /* ✅ Footer global */
+  .footer {
+    background: var(--background);
+    color: var(--text-color);
+    padding: 40px 0;
+    font-size: 16px;
+  }
+  
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: auto;
+  }
+  
+  /* ✅ Colonnes du Footer */
+  .footer-column {
+    flex: 1;
+    min-width: 220px;
+    padding: 20px;
+  }
+  
+  .footer-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary);
+  }
+  
+  .footer-description {
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  
+  /* ✅ Liens */
+  .footer-links, .footer-contact {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-links li, .footer-contact li {
+    margin: 8px 0;
+  }
+  
+  .footer-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: color 0.3s ease-in-out;
+  }
+  
+  .footer-links a:hover {
+    color: var(--primary);
+  }
+  
+  /* ✅ Icônes Réseaux Sociaux */
+  .social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+  }
+  
+  .social-icons a {
+    font-size: 20px;
+    color: var(--primary);
+    transition: transform 0.3s, color 0.3s ease-in-out;
+  }
+  
+  .social-icons a:hover {
+    color: var(--highlight);
+    transform: scale(1.2);
+  }
+  
+  /* ✅ Newsletter */
+  .newsletter-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .newsletter-form input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--primary);
+    border-radius: 5px;
+  }
+  
+  .newsletter-form button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+    border-radius: 5px;
+  }
+  
+  .newsletter-form button:hover {
+    background: var(--highlight);
+    color: var(--text-color);
+  }
+  
+  /* ✅ Copyright */
+  .footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--secondary);
+    margin-top: 20px;
+  }
+  
