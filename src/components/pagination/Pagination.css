@@ -1,0 +1,37 @@
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px; /* Ajoute un espace entre les boutons */
+}
+
+.pagination-button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+    border-radius: 5px; /* Ajoute des coins arrondis */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ajoute une ombre légère */
+}
+
+.pagination-button:hover {
+    background-color: var(--button-hover);
+    transform: translateY(-2px); /* Légère translation vers le haut au survol */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombre plus prononcée au survol */
+}
+
+.pagination-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    box-shadow: none; /* Supprime l'ombre pour les boutons désactivés */
+}
+
+.pagination-button.active {
+    background-color: var(--secondary);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ajoute une ombre légère */
+    transform: scale(1.05); /* Légère mise en avant pour le bouton actif */
+}

@@ -1,0 +1,34 @@
+:root {
+    --primary: #89A8B2;
+    --secondary: #B3C8CF;
+    --background: #E5E1DA;
+    --highlight: #F1F0E8;
+    --text-color: #333;
+    --button-hover: #6C8B95;
+}
+
+.shop-container {
+    padding: 5% 10%;  /* Ajoute du padding autour du conteneur */
+    max-width: 1200px;  /* Définit une largeur maximale */
+    margin: 0 auto;  /* Centre le conteneur */
+    margin-top: 20px;  /* Ajoute un espace en haut pour descendre la page sous la navbar */
+    background: var(--background); /* Utilise la couleur de fond définie */
+    background: linear-gradient(to bottom, var(--highlight), var(--background)); /* Ajoute un dégradé du sommet vers le bas */
+}
+
+
+.shop-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    margin-top: 10px; /* Ajoute un espace en haut pour descendre le titre */
+    text-align: center;
+    font-family: 'Roboto', sans-serif; /* Applique la même police que la page Home */
+    color: var(--text-color); /* Utilise la couleur de texte définie */
+}
+
+.products-container {
+    display: grid;
+    gap: 20px; /* Réduit l'espace entre les produits */
+    justify-content: center; /* Centre les produits horizontalement */
+}
+

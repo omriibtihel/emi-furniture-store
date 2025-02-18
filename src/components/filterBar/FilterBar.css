@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+    --primary: #89A8B2;
+    --secondary: #B3C8CF;
+    --background: #E5E1DA;
+    --highlight: #F1F0E8;
+    --text-color: #333;
+    --button-hover: #6C8B95;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 10px 20px; /* Ajoute du padding pour un meilleur espacement */
+    border-bottom: 1px solid #ccc;
+    background: linear-gradient(to bottom, var(--background), var(--highlight)); /* Ajoute un dégradé du sommet vers le bas */
+    border-radius: 8px; /* Ajoute des coins arrondis */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ajoute une ombre légère */
+    font-family: 'Roboto', sans-serif; /* Utilise la police Roboto */
+}
+
+.filter-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.filter-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-button {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid var(--primary);
+    background-color: var(--primary);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+    border-radius: 4px;
+}
+
+.filter-icon {
+    margin-right: 8px; /* Espace entre l'icône et le texte */
+}
+
+.filter-button:hover {
+    background-color: var(--button-hover);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.sort-select {
+    padding: 4px 8px; /* Réduit le padding pour diminuer la taille */
+    border: 1px solid var(--primary);
+    border-radius: 4px; /* Ajoute des coins arrondis */
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s; /* Ajoute une transition pour les effets de survol */
+    margin-left: 5px;
+    font-family: 'Roboto', sans-serif; /* Utilise la police Roboto */
+    font-size: 0.875rem; /* Réduit la taille de la police */
+    width: 130px; /* Largeur spécifique pour le champ de tri */
+}
+
+.show-input {
+    padding: 4px 8px; /* Réduit le padding pour diminuer la taille */
+    border: 1px solid var(--primary);
+    border-radius: 4px; /* Ajoute des coins arrondis */
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s; /* Ajoute une transition pour les effets de survol */
+    margin-left: 5px;
+    font-family: 'Roboto', sans-serif; /* Utilise la police Roboto */
+    font-size: 0.875rem; /* Réduit la taille de la police */
+    width: 40px; /* Largeur spécifique pour le champ d'affichage */
+}
+
+.sort-select:hover, .show-input:hover {
+    border-color: var(--button-hover);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Ajoute une ombre légère au survol */
+}
+
+.filter-right button {
+    padding: 6px 12px;
+    border: 1px solid var(--primary);
+    background-color: var(--primary);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s; /* Ajoute une transition pour les effets de survol */
+    border-radius: 4px; /* Ajoute des coins arrondis */
+}
+
+.filter-right button.active {
+    background-color: var(--button-hover);
+    color: white;
+}
+
+.filter-right button:hover {
+    background-color: var(--button-hover);
+    color: white;
+    transform: translateY(-2px); /* Légère translation vers le haut au survol */
+}
+
+.products-container {
+    display: grid;
+    gap: 10px;
+    justify-content: center; /* Centre les éléments horizontalement */
+    align-items: center; /* Centre les éléments verticalement */
+    margin: 0 auto; /* Centre le conteneur de produits */
+}
+
+.filter-message {
+    margin-left: 15px;
+    font-size: 0.875rem;
+    color: var(--text-color);
+}
