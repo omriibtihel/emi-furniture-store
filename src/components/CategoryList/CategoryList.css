@@ -1,0 +1,51 @@
+.category-container {
+    text-align: center;
+    padding: 50px;
+    max-width: 1400px;
+    margin: auto;
+  }
+  
+  .section-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 10px;
+  }
+  
+  .section-subtitle {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 30px;
+  }
+  
+  .scroll-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .category-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  
+  .category-list::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scroll-btn {
+    position: absolute;
+    background: #333;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 15px;
+    font-size: 24px;
+    border-radius: 50%;
+  }
+  

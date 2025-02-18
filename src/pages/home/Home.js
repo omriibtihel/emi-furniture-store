@@ -1,15 +1,16 @@
 import React from "react";
 import HeroSection from "../../components/heroSection/HeroSection";
 import FeaturedProducts from "../../components/featuredProducts/FeaturedProducts";
-import MapSection from "../../components/map/Map"; // ✅ Ajoute la carte ici
 import Footer from "../../components/footer/Footer";
+import CategoryList from "../../components/CategoryList/CategoryList";
+
 
 const Home = () => {
   return (
     <div className="home">
       <HeroSection />
       <FeaturedProducts />
-      <MapSection /> {/* ✅ Ajoute la carte ici */}
+      <CategoryList/>
       <Footer />
     </div>
   );
