@@ -4,6 +4,7 @@ import Footer from "../../components/footer/Footer";
 import Pagination from "../../components/pagination/Pagination";
 import ProductCard from "../../components/productCard/ProductCard";
 import "./Shop.css";
+import PagesHeroSection from "../../components/heroSection/PagesHeroSection"
 
 // Fonction pour nettoyer et convertir le prix en nombre
 const cleanPrice = (priceString) => {
@@ -47,9 +48,11 @@ const Shop = () => {
 
     return (
         <div className="shop-container">
-            {/* <h2 className="shop-title">Shop</h2> */}
+           
             <PagesHeroSection title="Shop" />
-            <FilterBar onColumnsChange={handleColumnsChange} message={message} />
+
+            {/* Barre de filtre */}
+            <FilterBar onColumnsChange={setColumns} onFilterChange={setFilter} message={message} />
 
             {/* Produits affichés */}
             <div className="products-container" style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
@@ -67,3 +70,4 @@ const Shop = () => {
 };
 
 export default Shop;
+
