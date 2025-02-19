@@ -1,10 +1,12 @@
 import React, { useState } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Navbar from "./components/navbar/Navbar";
-import Home from "./pages/home/Home";
-import Shop from "./pages/shop/Shop";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import CartSidebar from "./components/cart/CartSidebar";
+import Navbar from "./components/navbar/Navbar";
 import { CartProvider } from "./context/CartContext";
+import Home from "./pages/home/Home";
+import Login from "./pages/login/Login";
+import Shop from "./pages/shop/Shop";
+import Signup from "./pages/signup/Signup";
 
 function App() {
     const [isCartOpen, setCartOpen] = useState(false);
@@ -17,6 +19,8 @@ function App() {
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/boutique" element={<Shop />} />
+                    <Route path="/compte" element={<Login />} />
+                    <Route path="/signup" element={<Signup />} /> 
                 </Routes>
             </Router>
         </CartProvider>
