@@ -1,18 +1,23 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import {
   FaUser, FaShoppingCart, FaSearch, FaAngleDown,
   FaBars, FaTimes, FaFacebook, FaInstagram, FaTwitter
 } from "react-icons/fa";
+import { CartContext } from "../../context/CartContext";
 import "./Navbar.css";
 
-const Navbar = () => {
+const Navbar = ({ onCartClick }) => {
   const [isDropdownOpen, setDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { cart } = useContext(CartContext);
+
+  // Calcul du nombre total d'articles dans le panier
+  const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
 
   return (
     <>
-      {/* Barre des réseaux sociaux au-dessus */}
+      {/* Barre des réseaux sociaux */}
       <div className="social-bar">
         <div className="social-container">
           <div className="social-text">Suivez-nous :</div>
@@ -69,7 +74,12 @@ const Navbar = () => {
           <div className="nav-icons">
             <Link to="/search"><FaSearch /></Link>
             <Link to="/compte"><FaUser /></Link>
-            <Link to="/panier"><FaShoppingCart /></Link>
+            
+            {/* Bouton panier avec compteur */}
+            <button className="cart-icon" onClick={onCartClick}>
+              <FaShoppingCart />
+              {totalItems > 0 && <span className="cart-count">{totalItems}</span>}
+            </button>
           </div>
         </div>
       </nav>

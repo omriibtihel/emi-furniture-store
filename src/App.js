@@ -1,24 +1,29 @@
-import React from "react";
+import React, { useState } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import CartSidebar from "./components/cart/CartSidebar";
 import Navbar from "./components/navbar/Navbar";
+import { CartProvider } from "./context/CartContext";
 import Home from "./pages/home/Home";
-import Shop from "./pages/shop/Shop";
 import Login from "./pages/login/Login";
+import Shop from "./pages/shop/Shop";
 import Signup from "./pages/signup/Signup";
 
 function App() {
+    const [isCartOpen, setCartOpen] = useState(false);
+
     return (
-        <Router>
-            <div className="app-container">  {/* Ajout du conteneur avec padding */}
-                <Navbar />
+        <CartProvider>
+            <Router>
+                <Navbar onCartClick={() => setCartOpen(true)} />
+                <CartSidebar isOpen={isCartOpen} onClose={() => setCartOpen(false)} />
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/boutique" element={<Shop />} />
                     <Route path="/compte" element={<Login />} />
                     <Route path="/signup" element={<Signup />} /> 
                 </Routes>
-            </div>
-        </Router>
+            </Router>
+        </CartProvider>
     );
 }
 
