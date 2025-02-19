@@ -4,6 +4,8 @@ import Footer from "../../components/footer/Footer";
 import Pagination from "../../components/pagination/Pagination";
 import ProductCard from "../../components/productCard/ProductCard";
 import "./Shop.css";
+import PagesHeroSection from "../../components/heroSection/PagesHeroSection";
+
 
 const products = [
     { name: "Syltherine", desc: "Stylish cafe chair", price: " 250 DT", oldPrice: " 350 DT", discount: 30, image: "product1.jpg" },
@@ -50,8 +52,8 @@ const Shop = () => {
 
     return (
         <div className="shop-container">
-            <h2 className="shop-title">Shop</h2>
-
+            {/* <h2 className="shop-title">Shop</h2> */}
+            <PagesHeroSection title="Shop" />
             <FilterBar onColumnsChange={handleColumnsChange} message={message} />
 
             <div className="products-container" style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
