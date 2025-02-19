@@ -47,10 +47,9 @@ const Shop = () => {
 
     return (
         <div className="shop-container">
-            <h2 className="shop-title">Shop</h2>
-
-            {/* Barre de filtre */}
-            <FilterBar onColumnsChange={setColumns} onFilterChange={setFilter} message={message} />
+            {/* <h2 className="shop-title">Shop</h2> */}
+            <PagesHeroSection title="Shop" />
+            <FilterBar onColumnsChange={handleColumnsChange} message={message} />
 
             {/* Produits affichés */}
             <div className="products-container" style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
