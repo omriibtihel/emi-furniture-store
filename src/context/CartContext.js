@@ -42,12 +42,26 @@ export const CartProvider = ({ children }) => {
     };
 
     const getTotalPrice = () => {
-        return cart.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2);
+        return cart.reduce((total, item) => total + item.price * item.quantity, 0);
     };
-
+    
+    const clearCart = () => {
+        setCart([]);
+    };
+    
     return (
-        <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, getTotalPrice }}>
+        <CartContext.Provider
+            value={{
+                cart,
+                addToCart,
+                removeFromCart,
+                updateQuantity,
+                getTotalPrice,
+                clearCart   // ✅ Ajoute bien cette ligne
+            }}
+        >
             {children}
         </CartContext.Provider>
     );
+    
 };

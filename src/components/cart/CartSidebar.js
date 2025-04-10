@@ -2,10 +2,12 @@ import React, { useContext } from "react";
 import { CartContext } from "../../context/CartContext";
 import { FaTimes, FaPlus, FaMinus } from "react-icons/fa";
 import "./CartSidebar.css";
+import { useNavigate } from "react-router-dom"; // ✅ à bien mettre ici
 
 const CartSidebar = ({ isOpen, onClose }) => {
     const { cart, removeFromCart, updateQuantity, getTotalPrice } = useContext(CartContext);
     const fraisLivraison = 5.50;
+    const navigate = useNavigate();
 
     return (
         <div className={`cart-sidebar ${isOpen ? "open" : ""}`}>
@@ -47,7 +49,14 @@ const CartSidebar = ({ isOpen, onClose }) => {
                             <div className="summary-total"><span>Total</span><span>{(parseFloat(getTotalPrice()) + fraisLivraison).toFixed(2)} €</span></div>
                         </div>
 
-                        <button className="checkout-btn">Confirmer la commande</button>
+                        <button 
+                            className="checkout-btn"
+                            onClick={() => {
+                                onClose(); // Ferme le sidebar avant de naviguer (optionnel mais conseillé)
+                                navigate("/checkout");
+                            }}
+                        >Confirmer la commande
+                        </button>
                     </>
                 )}
             </div>
