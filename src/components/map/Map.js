@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { GoogleMap, useLoadScript, Marker, InfoWindow } from "@react-google-maps/api";
 import "./Map.css";
 
-// 🔹 Remplace cette clé par TA CLÉ API Google Maps
-const MAP_API_KEY = "AIzaSyD89aIciJRNzFHtR3wFtdhxwNCTrTZIN0A";
+// Clé lue dans le fichier .env (voir .env.example), jamais écrite dans le code
+const MAP_API_KEY = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
 
 // 📌 Configuration de la carte
 const mapContainerStyle = {
@@ -25,6 +25,7 @@ const MapSection = () => {
 
   const [selected, setSelected] = useState(null);
 
+  if (!MAP_API_KEY) return <p>Carte indisponible : clé Google Maps non configurée.</p>;
   if (loadError) return <p>Erreur de chargement de la carte</p>;
   if (!isLoaded) return <p>Chargement de la carte...</p>;
 
